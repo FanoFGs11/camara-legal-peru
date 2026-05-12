@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto | Cámara Legal Peruana</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo-link">
+                <img src="logo.png" alt="Logo Cámara Legal" class="logo-img">
+                <div class="logo-text">
+                    <h2>Cámara Legal Peruana</h2>
+                    <span>Defensa Legal al Médico</span>
+                </div>
+            </a>
+            
+            <nav class="nav-links">
+                <a href="index.html">Inicio</a>
+                <a href="nosotros.html">Nosotros</a>
+                <a href="servicios.html">Áreas de Práctica</a>
+                <a href="contacto.html" class="btn-header">Contactar Ahora</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-hero">
+            <div>
+                <h1>Innovación Digital</h1>
+                <p>Justicia accesible a un solo clic</p>
+            </div>
+        </div>
+
+        <section class="seccion">
+            <div class="container">
+                <div class="contacto-container">
+                    
+                    <div class="info-contacto">
+                        <div class="titulo-seccion" style="text-align: left; margin-bottom: 30px;">
+                            <span>Atención Inmediata</span>
+                            <h2 style="font-size: 2.2rem;">Contáctenos</h2>
+                        </div>
+                        <p style="margin-bottom: 30px; font-size: 1.1rem;">
+                            Si cree que sus derechos están siendo vulnerados, no lo dude. Nuestro equipo multidisciplinario asume su defensa integral de manera inmediata.
+                        </p>
+                        
+                        <div class="beneficio" style="margin-bottom: 20px; box-shadow: none; background: transparent; padding: 0;">
+                            <i class="fa-solid fa-map-location-dot"></i>
+                            <div>
+                                <h4>Cobertura Nacional</h4>
+                                <p>Servicios online con alcance en todo el territorio peruano.</p>
+                            </div>
+                        </div>
+
+                        <div class="beneficio" style="margin-bottom: 20px; box-shadow: none; background: transparent; padding: 0;">
+                            <i class="fa-solid fa-phone"></i>
+                            <div>
+                                <h4>Central de Consultas</h4>
+                                <p>Atención Directa: +51 986 058 483</p>
+                            </div>
+                        </div>
+
+                        <div class="beneficio" style="box-shadow: none; background: transparent; padding: 0;">
+                            <i class="fa-solid fa-envelope"></i>
+                            <div>
+                                <h4>Correo Institucional</h4>
+                                <p>asesoria@camaralegal.pe</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="formulario-card">
+                        <form id="whatsappForm" class="formulario">
+                            <h3 style="margin-bottom: 5px; font-size: 1.5rem;">Solicite Asesoría</h3>
+                            <p style="font-size: 0.9rem; margin-bottom: 20px; color: var(--color-plata);">Complete los datos para iniciar la comunicación segura.</p>
+                            
+                            <div class="input-group">
+                                <label for="nombreDoctor">Nombre del Profesional</label>
+                                <input type="text" id="nombreDoctor" placeholder="Ej. Dr. Juan Pérez" required>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="especialidadMedica">Especialidad Médica</label>
+                                <input type="text" id="especialidadMedica" placeholder="Ej. Cirugía General" required>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="detalleCaso">Detalle de la Consulta</label>
+                                <textarea id="detalleCaso" rows="4" placeholder="Describa brevemente el evento o motivo de investigación..." required></textarea>
+                            </div>
+
+                            <button type="submit" class="btn-header" style="width: 100%; padding: 18px; border: none; cursor: pointer; font-size: 16px;">
+                                <i class="fa-brands fa-whatsapp" style="margin-right: 10px;"></i> Enviar Mensaje Prioritario
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Cámara Legal Peruana. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('whatsappForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            var nombre = document.getElementById('nombreDoctor').value;
+            var especialidad = document.getElementById('especialidadMedica').value;
+            var caso = document.getElementById('detalleCaso').value;
+            var numeroTelefono = "51986058483"; 
+            
+            var mensajeFormateado = "Hola Cámara Legal Peruana.\n\n" +
+                                    "*SOLICITUD DE ASESORÍA PRIORITARIA*\n" +
+                                    "---------------------------------\n" +
+                                    "Profesional: *" + nombre + "*\n" +
+                                    "Especialidad: *" + especialidad + "*\n\n" +
+                                    "Consulta:\n" + caso;
+
+            var urlWhatsapp = "https://api.whatsapp.com/send?phone=" + numeroTelefono + "&text=" + encodeURIComponent(mensajeFormateado);
+            window.open(urlWhatsapp, '_blank');
+        });
+    </script>
+
+</body>
+</html>
